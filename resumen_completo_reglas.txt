@@ -1,0 +1,267 @@
+RESUMEN COMPLETO DE REGLAS Y CARTAS
+¡Ese gato es mío!
+
+ALCANCE Y FUENTES
+
+Este resumen se ha preparado únicamente a partir de los archivos categoria.yml del proyecto: el reglamento y las categorías de Gatos, Ataques, Estructuras, Acciones y Eventos, Consumibles, Sinergias y Reversos. Las cantidades de copias se indican cuando aparecen en esos archivos.
+
+El código revisado en js/rulebook.js organiza y muestra el contenido del reglamento; js/project-data.js carga y valida los datos de las categorías y los bloques del reglamento. No se encontró allí una implementación de las reglas de juego ni una fuente mecánica adicional. Por tanto, las reglas descritas abajo proceden de los YAML, no de una simulación del código.
+
+1. OBJETIVO Y PRESTIGIO
+
+La partida se gana al alcanzar durante el propio turno la cantidad de prestigio necesaria:
+- 2 jugadores: 15 puntos.
+- 3 o 4 jugadores: 13 puntos.
+- 5 jugadores: 12 puntos.
+
+Los gatos aportan prestigio según estén en el Sofá o en el Salón. Sus habilidades, las sinergias y algunas cartas pueden modificar el prestigio.
+
+La comprobación de victoria tiene momentos concretos:
+- Si ya cumples el objetivo al comenzar tu turno, primero resuelve los efectos de inicio y sus respuestas; después comprueba la victoria.
+- Durante tu turno, resuelve por completo cada acción, habilidad, movimiento o efecto y sus respuestas; coloca los gatos recibidos y comprueba la victoria.
+- Comprueba también la victoria al cierre si cambió tu prestigio.
+- Alcanzar la cantidad necesaria durante el turno de otra persona no da la victoria.
+
+2. PREPARACIÓN
+
+1. Baraja el mazo y reparte 4 cartas a cada jugador.
+2. Si alguien recibe 3 o más gatos, devuelve las 4 cartas, baraja y repite el reparto.
+3. Cada jugador coloca sus gatos en el Sofá si caben o en el Salón; las demás cartas forman su mano. Comprueba la capacidad del Sofá después de colocarlos.
+4. Empieza quien tenga menos gatos. En caso de empate, empieza quien obtuvo menos puntos en la partida anterior; si persiste el empate o no hay registro, se decide al azar.
+5. Los turnos continúan en sentido horario.
+
+3. CASA, SOFÁ, SALÓN Y ESTRUCTURAS
+
+- El Sofá tiene 3 espacios y activa las habilidades que no indiquen otra zona.
+- El Salón no tiene límite de gatos; sus gatos también cuentan para el prestigio.
+- El Gato Gordo cuenta como un gato, pero ocupa 2 espacios del Sofá.
+- En la sinergia ¡Que me aplastas!, el Desnutrido se coloca debajo del Gordo y no ocupa una plaza adicional.
+- Al recibir un gato, incluso durante el reparto inicial o fuera del propio turno, se elige el Sofá si cabe o el Salón. También se puede elegir el Salón aunque el gato quepa en el Sofá. Comprueba la capacidad después de colocarlo.
+- Se puede reordenar a los gatos dentro del Sofá o dentro del Salón por estética. Eso es colocación, no movimiento entre zonas, y está permitido durante Huelga. La excepción indicada para la Cama de Peluche es el gato protegido por ella.
+- Cada casa tiene 1 estructura activa.
+
+ESTRUCTURAS:
+- Caja de Cartón: protege a tus gatos de ataques directos, incluso si están en el Salón.
+- Fortaleza Gatuna: protege a tus gatos de ataques directos, también en el Salón, y bloquea Eventos individuales rivales que los afecten. No protege la mano ni otras estructuras. Permanece después de bloquear un Evento. Un ataque exitoso contra ella o Sabotaje Vecinal la destruye.
+- Comedero Automático: añade 1 carta al robo inicial. Su bonificación se acumula con la del Bebé si está solo en el Sofá.
+- Rascador de Sisal: antes de la Fase de Acción, una vez por turno, se puede descartar 1 carta; el primer ataque posterior de ese turno recibe +1 de daño. Se puede pagar el descarte aunque no se ataque o se omita la fase.
+- Cama de Peluche: se coloca en su sitio habitual y protege al gato del Sofá que quede más cerca. Se puede reordenar el Sofá para decidir quién queda más cerca, incluso durante Huelga. El protegido no puede ser atacado ni movido con efectos de juego. Sabotaje Vecinal puede destruir la Cama. Se descarta al inicio del siguiente turno de su dueño.
+- Arenero: recibe boca arriba los costes y descartes impuestos de la mano, incluso fuera del turno propio. Las cartas guardadas quedan fuera del descarte común mientras el Arenero siga en juego. Al salir de juego, todas van al descarte común.
+
+4. SECUENCIA DEL TURNO
+
+RESUMEN BÁSICO:
+1. Inicio del turno: resuelve los efectos de inicio y sus respuestas; después comprueba si ganas.
+2. Robo inicial: roba 1 carta.
+3. Reposición: si después del robo inicial tienes menos de 3 cartas, roba hasta tener 3.
+4. Fase de Acción: puedes pasar. Si actúas, empiezas con 1 acción principal: jugar 1 carta o declarar 1 ataque.
+5. Movimiento gatuno opcional: sube 1 gato del Salón al Sofá, baja 1 del Sofá al Salón o intercambia 1 gato de cada zona de tu casa. Comprueba la capacidad del Sofá al terminar.
+6. Cierre: descarta hasta tu límite de mano. Las acciones sin gastar se pierden; comprueba la victoria tras cualquier cambio de prestigio al cierre.
+7. El turno pasa al jugador de la izquierda.
+
+DETALLE DE HABILIDADES Y EFECTOS DURANTE EL TURNO:
+
+Inicio:
+- Caducan la Cama, Hora de la Siesta o Huelga de Gatos que deban terminar en ese momento.
+- Resuelve Ronroneo solo si sus gatos siguen en el Sofá.
+- Si se pierde el turno por No te muevas, estoy cómodo, se omite el turno completo, incluido inicio y cierre.
+
+Robo inicial:
+- Roba 1 carta.
+- Añade 1 si el Bebé está solo en el Sofá y 1 si tienes Comedero Automático; estas bonificaciones se suman.
+- En vez del robo inicial y sus bonificaciones, el Mapache puede recuperar la carta superior del descarte común.
+
+Reposición por mano baja:
+- Si después del robo tienes menos de 3 cartas, repón hasta 3.
+- Con Gato Previsor, repón hasta 4.
+- Con la sinergia Control de inventario, repón hasta 5.
+
+Antes de la Fase de Acción:
+- Rascador de Sisal: se puede pagar el descarte para potenciar el primer ataque posterior del turno.
+- Gato Curioso: opcionalmente descarta 1 carta para mirar las 3 primeras cartas del mazo y quedarse con 1. Con Socios de información mira 4, pero conserva el coste de descarte.
+- Gato Trillizo: una vez por turno, puede descartarse y robar tantas cartas como Trillizos haya en el Sofá.
+- Gato Hiperactivo: una vez por turno, puede realizar 1 movimiento gatuno adicional.
+- Curioso, Trillizos e Hiperactivo se resuelven antes de entrar en la Fase de Acción. La decisión de omitir la fase se toma antes de usar esas habilidades.
+
+Fase de Acción:
+- Es la única Fase de Acción del turno.
+- Se puede omitir completa. Si se actúa, la acción principal inicial permite jugar 1 carta o declarar 1 ataque.
+- Las cartas o efectos pueden proporcionar acciones adicionales. Se pueden dejar acciones adicionales sin gastar.
+- Si ya se jugó una carta o se declaró un ataque, dejar acciones adicionales sin gastar no cuenta como saltarse la fase y no activa la habilidad del Gordo.
+- Las acciones no se guardan para otro turno ni permiten movimiento.
+- Si el Gordo está en el Sofá y se omite la Fase de Acción, mira en secreto la primera carta del mazo y puedes dejarla arriba o ponerla en el fondo.
+
+Movimiento gatuno:
+- Es opcional: mover 1 gato entre Salón y Sofá o intercambiar 1 de cada zona.
+- Comprueba la capacidad del Sofá tras resolver el movimiento.
+- Huelga impide bajar gatos del Sofá al Salón e intercambiar zonas. La Cama impide mover al gato protegido.
+- Reordenar gatos dentro de una misma zona es colocación, no movimiento entre zonas.
+
+Antes del cierre:
+- Arenero: si tiene 3 o más cartas encima, puedes recuperar 1 y enviar todas las demás al descarte común. Si pasas, las cartas se quedan.
+- Ataques, Defensas, Apoyos y respuestas jugados van al descarte común normal.
+- Los descartes por exceso de mano ocurren después de la ventana del Arenero.
+
+Cierre:
+- Descarta hasta tu límite de mano: 7 cartas, o 9 con Gata Acaparadora.
+- Caducan los efectos del turno.
+- Comprueba la victoria si cambió tu prestigio.
+- Las acciones no gastadas se pierden.
+
+5. COMBATE
+
+1. Atacar cuesta 1 acción principal. El atacante declara un gato o una estructura atacable y elige boca abajo su carta de Ataque y los Apoyos que quiera.
+2. Quien recibe el ataque puede usar Ratón con Hierba Gatuna para desviarlo a otro objetivo válido de cualquier casa salvo la del atacante, respetando las protecciones. Se permiten desvíos sucesivos y se puede volver a elegir un objetivo que ya apareció en la cadena.
+3. La Cama de Peluche no puede elegirse como objetivo. Si se cancela un Ratón con Flús-Flús, se conserva el objetivo anterior.
+4. El propietario del objetivo final decide si defiende con una carta de Ataque y puede añadir tantos Apoyos como quiera.
+5. Después de elegir la defensa, Espía de Ventana revela el Ataque y sus Apoyos a toda la mesa sin coste. Cotilla puede revelar lo mismo si descarta 1 carta; Socios de información elimina ese coste.
+6. Se revelan y suman los daños. Sin defensa, el Ataque tiene éxito incluso con daño 0. Con defensa, el Ataque debe superar el total de la defensa; en caso de empate gana el defensor.
+
+Si el ataque tiene éxito:
+- Contra un gato, el atacante lo captura y elige colocarlo en el Sofá si cabe o en el Salón. Comprueba la capacidad después de colocarlo y la victoria después de completar la captura.
+- Durante Huelga se puede atacar y capturar; el gato capturado entra en su nueva casa. Huelga solo impide bajar gatos que ya estaban en el Sofá al Salón o intercambiar zonas.
+- Un ataque exitoso contra Caja de Cartón o Fortaleza Gatuna destruye esa estructura y termina ahí. Para capturar al gato protegido hace falta otro ataque.
+- Las demás estructuras atacables también se destruyen con un ataque exitoso.
+- La Cama no se puede atacar directamente, pero Sabotaje Vecinal puede destruirla.
+
+Apoyos y daño:
+- Los Apoyos se suman a una carta de Ataque o Defensa; no atacan ni defienden por sí solos y no hay límite de Apoyos por combate.
+- Ataque en Manada cuenta tus gatos del Sofá y el Salón.
+- Manguerazo Frío cuenta los gatos del defensor final después de los desvíos.
+- El Rascador potencia con +1 el primer ataque posterior del turno, nunca una Defensa.
+
+Descarte al terminar el combate:
+1. Ataque del atacante.
+2. Apoyos del atacante.
+3. Defensa del defensor, es decir, la carta de Ataque usada para defenderse.
+4. Apoyos de defensa.
+5. La carta usada para revelar o consultar el Ataque y cualquier carta pagada para hacerlo, como Espía de Ventana o el descarte de Cotilla.
+
+6. ACCIONES, EVENTOS Y RESPUESTAS
+
+Acciones:
+- No te muevas, estoy cómodo (1 copia): ponla en el Salón de un rival. Ese jugador pierde su próximo turno completo, incluidos inicio, cierre y comprobación de victoria. Varias copias jugadas antes de ese turno hacen perder un solo turno; los efectos que debían caducar al inicio esperan hasta el siguiente inicio que el jugador resuelva.
+- Destrucción de Sofá (1 copia): obtienes +1 de prestigio hasta el final del turno y 1 acción adicional.
+- Sobredosis de Catnip (2 copias): obtienes 2 acciones extra.
+- Ronroneo (2 copias): cubre 2 gatos de tu Sofá. Si alguno sale del Sofá antes del inicio de tu próximo turno, descarta Ronroneo. Si ambos permanecen, al inicio de tu próximo turno cada uno obtiene +1 de prestigio durante ese turno; después descarta la carta.
+- Espía de Ventana (1 copia): cuando te ataquen, revela el Ataque y sus Apoyos a toda la mesa después de que el defensor elija su defensa.
+- Sorpresa en la Almohada (1 copia): elige un rival; descarta al azar la mitad de sus cartas de mano, redondeando hacia abajo, con un mínimo de 1 si tiene cartas.
+- Tirar Cosas de la Mesa (1 copia): elige un rival con 6 o más cartas en mano y róbale 2 cartas al azar.
+- Sentarse en el Teclado (1 copia): elige un rival con 4 o más cartas en mano y róbale 1 carta al azar.
+- Puerta Gatera (2 copias): intercambia 1 gato tuyo por 1 gato rival. Cada gato ocupa el puesto que deja el otro. Si el Gordo no cabe en el Sofá de destino, colócalo en el Salón de su nueva casa.
+- Robo Felino (2 copias): roba 1 gato del Salón rival, no del Sofá, y llévalo a tu casa.
+- Láser Infrarrojo (2 copias): elige tu casa o la de un rival; mueve o intercambia 1 gato entre el Sofá y el Salón.
+- ¡Pspspsps! (1 copia): busca desde arriba en el mazo hasta encontrar el primer gato, colócalo en tu casa y baraja. Si no encuentras ninguno, baraja y roba 1 carta.
+- Sabotaje Vecinal (2 copias): destruye 1 estructura rival, incluida la Fortaleza. No se puede cancelar con Flús-Flús.
+
+Objetos:
+- Ovillo de Lana (3 copias): recupera una carta del descarte común y quédatela.
+- Ratón con Hierba Gatuna (2 copias): cuando te ataquen, puedes desviar el ataque hacia otro gato o estructura válida de cualquier casa salvo la del atacante. El nuevo objetivo puede volver a desviarlo.
+
+Eventos globales:
+- Afectan a todos, también a quien los juega, y no se cancelan con Flús-Flús.
+- Hora de la Siesta (1 copia): hasta el inicio de tu próximo turno, anula habilidades y sinergias de todos los gatos. No inmoviliza a los gatos y mantiene sus puntuaciones y los valores de Solitario. Anula la protección de Solitario. El Desnutrido permanece bajo el Gordo; esa colocación pasiva no se rompe.
+- Perro del Vecino (1 copia): cada jugador mueve 1 gato del Sofá al Salón si puede. La Cama impide mover al gato protegido.
+- Reparto de Juguetes (1 copia): todos pasan simultáneamente 1 carta de su mano, boca abajo, al jugador de su izquierda. Quien no tenga carta puede recibir.
+- Visita al Veterinario (1 copia): con 1 a 3 gatos, descarta 1 carta; con 4 o más, descarta 2; con 0 gatos, no descartas.
+- Huelga de Gatos (1 copia): hasta el inicio de tu próximo turno, no puedes mover gatos entre Sofá y Salón ni intercambiarlos de zona. Sí puedes atacar y robar o capturar gatos, que entran en su nueva casa. Reordenar dentro de una zona sigue permitido.
+
+Flús-Flús:
+- Solo se cancelan cartas que tengan la marca de Flús-Flús. No es un tipo de carta.
+- Se juega como respuesta antes de que se resuelva la carta marcada. No gasta una acción principal.
+- Una carta cancelada no produce su efecto; no se recuperan la acción ni los costes ya pagados.
+- Cualquier jugador puede responder, aunque la carta no le afecte directamente o para proteger la carta de otra persona.
+- Un Flús-Flús puede cancelar otro Flús-Flús y encadenar respuestas.
+- Sabotaje Vecinal no tiene la marca y no se puede cancelar.
+- No se cancelan Ataques ni Defensas, Apoyos, Estructuras, Consumibles ni Eventos Globales.
+
+7. HABILIDADES Y PUNTUACIONES DE GATOS
+
+Los valores se muestran como Sofá/Salón. Cuando hay un valor condicional, se indica en la descripción.
+
+- Gato Gordo — 6/2. Habilidad «Ya si eso, mañana»: si decides saltarte tu Fase de Acción, mira en secreto la primera carta del mazo y déjala arriba o ponla en el fondo. Ocupa 2 plazas del Sofá.
+- Gato Desnutrido — 1/1. «A pan y agua»: si tienes la mano vacía, obtiene +2 de prestigio.
+- Gato de Barrio — 2/1. «Aquí mando yo»: obtienes +1 de daño al atacar.
+- Gato Territorial — 2/1. «De aquí no pasas»: obtienes +1 de daño al defenderte.
+- Gato Cotilla — 3/1. «¿Qué tramas?»: antes de elegir tu defensa, puedes descartar 1 carta para revelar el Ataque y los Apoyos del atacante.
+- Gato Curioso — 3/1. «A ver qué hay»: después de la Fase de Robo, puedes descartar 1 carta para mirar las 3 primeras cartas del mazo y quedarte con 1.
+- Gato Previsor — 3/1. «Una más por si acaso»: si tienes menos de 3 cartas al reponer tu mano, roba hasta tener 4.
+- Gata Acaparadora — 3/1. «Más vale que sobre»: aumenta tu límite de mano de 7 a 9 cartas.
+- Gata Envidiosa — 4/2. «Si yo no lo tengo…»: tus ataques contra estructuras reciben +1 de daño.
+- Mamá Gata — 2/1. «Bajo mi ala»: cada otro gato de tu Sofá obtiene +1 de prestigio.
+- Gato Bebé — 1/1. «Atención exclusiva»: si está solo en tu Sofá, añade 1 carta a tu robo inicial.
+- Gato Diurno — 3/1. «El precio de ganar»: si un rival ataca con éxito a un gato de tu Sofá, ese rival descarta 1 carta.
+- Gato Nocturno — 3/1. «Tropezón a oscuras»: si un rival falla al atacar a un gato de tu Sofá, ese rival descarta 1 carta.
+- Gato Trillizo — 2/1 cada uno; hay tres cartas con esta identidad. «Cambio en cadena»: antes de usar tus acciones, puedes descartar y robar tantas cartas como Trillizos tengas en el Sofá.
+- Gato Solitario — Sofá: 0 si está acompañado o 7 si está solo; Salón: 2. Si está solo en el Sofá cancela Eventos individuales cancelables que lo elijan directamente. Si está acompañado vale 0 y pierde la protección. Hora de la Siesta anula la protección, pero mantiene sus puntuaciones y valores.
+- Gato Hiperactivo — 3/1. «De aquí para allá»: una vez por turno, antes de usar tus acciones, puedes realizar 1 movimiento gatuno adicional.
+- Gato Mapache — 2/1. «Tesoros del cubo»: puedes recuperar la carta superior del descarte en lugar del robo inicial y sus bonificaciones.
+- Gato Victimista — 3/1. «¡Déjame acabar!»: si un rival cancela un Evento tuyo con Flús-Flús, ese rival descarta 1 carta adicional.
+
+8. SINERGIAS
+
+Salvo que se indique otra condición, los gatos de una sinergia deben estar juntos en el Sofá.
+
+- ¡Que me aplastas! — Gato Gordo + Gato Desnutrido: coloca al Desnutrido debajo del Gordo; no ocupa otra plaza y permanece así durante Hora de la Siesta.
+- Veteranos del barrio — Gato de Barrio + Gato Territorial: se anulan sus bonificaciones individuales de daño y la pareja obtiene +2 de prestigio en total.
+- Socios de información — Gato Cotilla + Gato Curioso: Cotilla usa «¿Qué tramas?» sin descartar; Curioso mira 4 cartas en vez de 3 con «A ver qué hay», pero conserva su coste.
+- Control de inventario — Gato Previsor + Gata Acaparadora: si tienes menos de 3 cartas después del robo inicial, repón hasta 5 en vez de hasta 4.
+- Saqueadores envidiosos — Gata Envidiosa + Gato Mapache: al destruir una estructura rival con un ataque, puedes descartar 1 carta para añadir esa estructura del descarte a tu mano.
+- Pareja yin-yang — Gato Diurno + Gato Nocturno: la pareja obtiene +1 de prestigio adicional en total.
+- ¿Por qué yo? — Gato Victimista + Gato Hiperactivo: si ambos empiezan tu turno en el Sofá y el Victimista baja al Salón ese turno, roba 1 carta. El Victimista no puede volver al Sofá ese turno.
+- Los Trillizos — los tres Gatos Trillizos en el Sofá: obtienes +2 de prestigio en total, además de sus puntos base.
+- El ojito derecho — Mamá Gata + Gato Bebé: el Bebé recibe +3 de prestigio de Mamá Gata en lugar de +1; los demás gatos del Sofá siguen recibiendo +1.
+
+9. CARTAS DE ATAQUE Y APOYO
+
+Ataques con daño fijo:
+- Bola de Pelo: daño 0, 2 copias.
+- Bufido: daño 1, 2 copias.
+- Emboscada: daño 2, 2 copias.
+- Zarpazo: daño 3, 3 copias.
+- Mordisco: daño 4, 2 copias.
+- Agarre con patada: daño 5, 1 copia.
+- Terror del aspirador: daño 1, 1 copia.
+- Escobazo contundente: daño 2, 2 copias.
+- Zapatilla voladora: daño 3, 2 copias.
+- Caza de Bigotes: daño 4, 1 copia.
+- Baño forzado: daño 5, 1 copia.
+- ¡Pacto de Bigotes y Escobazos!: daño 6, 1 copia.
+
+Ataques de daño variable:
+- Ataque en manada: el daño equivale al número total de gatos que tienes en el Sofá y el Salón; 1 copia.
+- Manguerazo frío: el daño equivale al número total de gatos que tiene el rival en el Sofá y el Salón; 1 copia.
+
+Apoyos:
+- Afilado de uñas: suma +2 a la otra carta en combate; 1 copia.
+- Erizarse: suma +1 a la otra carta en combate; 3 copias.
+- ¡Susto de Pepino!: suma +1 a la otra carta en combate; 1 copia.
+
+10. CONSUMIBLES
+
+- Pienso: roba 1 carta y obtén 1 acción extra este turno; 2 copias.
+- Lata de Atún: roba 2 cartas; 3 copias.
+- Churu: roba 3 cartas; 1 copia.
+- Bolsa de Catnip: todos roban 1 carta empezando por ti; cuando todos hayan robado, robas 1 más; 2 copias.
+
+11. CANTIDADES DE ESTRUCTURAS
+
+- Caja de Cartón: 2 copias.
+- Fortaleza Gatuna: 1 copia.
+- Comedero Automático: 2 copias.
+- Rascador de Sisal: 1 copia.
+- Cama de Peluche: 1 copia.
+- Arenero: 1 copia.
+
+12. MAZO AGOTADO Y DATOS DE CARTAS
+
+- Si se agota el mazo, baraja los descartes para formar uno nuevo.
+- Si tampoco quedan descartes, termina el robo.
+- Las cartas de Flús-Flús de Agua aparecen en cuatro versiones de ilustración, con 1 copia de cada versión. Cada una cancela 1 carta marcada con el símbolo de Flús-Flús.
+- El YAML de Reversos define una carta «Reverso reforzado», de tipo reverso, con 1 copia.
+
+13. NOTAS SOBRE LOS DATOS
+
+- El reglamento contiene una secuencia básica del turno y otra ampliada con habilidades y efectos; ambas describen el mismo turno, no dos fases de acción distintas.
+- Las categorías incluyen también datos de diseño e impresión (paletas, dimensiones, DPI, iconos y proporciones). Esos valores determinan la presentación de las cartas y no se han tratado aquí como reglas de juego.
+- El resumen conserva las condiciones y excepciones indicadas en los YAML. Cuando una descripción resumida de carta y el bloque de reglamento aportan niveles distintos de detalle, se han recogido ambos sin añadir una interpretación externa.
