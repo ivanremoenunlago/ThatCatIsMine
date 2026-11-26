@@ -85,6 +85,188 @@ function concatBytes(...arrays) {
   return output;
 }
 
+async function createArtworkCardPng(category, card) {
+  const {artImage, icons} = await loadCardAssets(category, card).catch(error => {
+    throw new Error(`No se puede incluir «${card.nombre}»: ${error.message}`);
+  });
+  const canvas = document.createElement('canvas');
+  try {
+    drawCard(canvas, category, card, artImage, icons, category.diseno.dpi);
+    return await canvasPngWithDpi(canvas, category);
+  } finally {
+    canvas.width = 0;
+    canvas.height = 0;
+  }
+}
+
+function artworkCardBaseName(category, card, index) {
+  const duplicateNames = category.cartas.filter(item => item.nombre === card.nombre).length > 1;
+  const variant = Number.isInteger(card.version)
+    ? `-${card.version}`
+    : duplicateNames ? `-${index + 1}` : '';
+  return `${safeFilename(card.nombre)}${variant}`;
+}
+
+function createStoredZip(entries) {
+  if (!entries.length) throw new Error('No hay imágenes para incluir en el ZIP.');
+  if (entries.length > 0xFFFF) throw new Error('El ZIP no puede contener más de 65535 archivos.');
+
+  const encoder = new TextEncoder();
+  const zipParts = [];
+  const directoryParts = [];
+  let localOffset = 0;
+  let directorySize = 0;
+
+  for (const entry of entries) {
+    const nameBytes = encoder.encode(entry.name);
+    if (entry.blob.size > 0xFFFFFFFF) throw new Error(`El archivo «${entry.name}» es demasiado grande para el ZIP.`);
+    const centralHeader = new Uint8Array(46 + nameBytes.length);
+    const centralView = new DataView(centralHeader.buffer);
+    centralView.setUint32(0, 0x02014B50, true);
+    centralView.setUint16(4, 20, true);
+    centralView.setUint16(6, 20, true);
+    centralView.setUint16(8, 0x0800, true);
+    centralView.setUint16(10, 0, true);
+    centralView.setUint16(12, 0, true);
+    centralView.setUint16(14, 0x21, true);
+    const nameLength = nameBytes.length;
+    centralView.setUint32(16, 0, true);
+    centralView.setUint32(20, entry.blob.size, true);
+    centralView.setUint32(24, entry.blob.size, true);
+    centralView.setUint16(28, nameLength, true);
+    centralView.setUint16(30, 0, true);
+    centralView.setUint16(32, 0, true);
+    centralView.setUint16(34, 0, true);
+    centralView.setUint16(36, 0, true);
+    centralView.setUint32(38, 0, true);
+    centralView.setUint32(42, localOffset, true);
+    centralHeader.set(nameBytes, 46);
+
+    const bytes = new Uint8Array(await entry.blob.arrayBuffer());
+    if (bytes.length !== entry.blob.size) throw new Error(`No se pudo leer «${entry.name}».`);
+    const checksum = crc32(bytes);
+    centralView.setUint32(16, checksum, true);
+
+    const localHeader = new Uint8Array(30 + nameLength);
+    const localView = new DataView(localHeader.buffer);
+    localView.setUint32(0, 0x04034B50, true);
+    localView.setUint16(4, 20, true);
+    localView.setUint16(6, 0x0800, true);
+    localView.setUint16(8, 0, true);
+    localView.setUint16(10, 0, true);
+    localView.setUint16(12, 0x21, true);
+    localView.setUint32(14, checksum, true);
+    localView.setUint32(18, entry.blob.size, true);
+    localView.setUint32(22, entry.blob.size, true);
+    localView.setUint16(26, nameLength, true);
+    localView.setUint16(28, 0, true);
+    localHeader.set(nameBytes, 30);
+    zipParts.push(localHeader, entry.blob);
+    directoryParts.push(centralHeader);
+    localOffset += localHeader.length + entry.blob.size;
+    directorySize += centralHeader.length;
+    if (localOffset > 0xFFFFFFFF || directorySize > 0xFFFFFFFF) {
+      throw new Error('El conjunto de imágenes supera el tamaño máximo del formato ZIP.');
+    }
+  }
+
+  const endRecord = new Uint8Array(22);
+  const endView = new DataView(endRecord.buffer);
+  endView.setUint32(0, 0x06054B50, true);
+  endView.setUint16(4, 0, true);
+  endView.setUint16(6, 0, true);
+  endView.setUint16(8, entries.length, true);
+  endView.setUint16(10, entries.length, true);
+  endView.setUint32(12, directorySize, true);
+  endView.setUint32(16, localOffset, true);
+  endView.setUint16(20, 0, true);
+  return new Blob([...zipParts, ...directoryParts, endRecord], {type: 'application/zip'});
+}
+
+async function loadProjectAssetBlob(projectPath) {
+  if (state.uploadedFiles) {
+    const file = state.uploadedFileMap.get(normalizeProjectPath(projectPath).toLowerCase());
+    if (!file) throw new Error(`No se encontró ${projectPath}. Selecciona la carpeta raíz del proyecto.`);
+    return file;
+  }
+  const response = await fetch(new URL(projectPath, location.href));
+  if (!response.ok) throw new Error(`No se pudo leer ${projectPath} (${response.status}).`);
+  return response.blob();
+}
+
+async function createArtworkArchive(progress) {
+  const boardImages = [...document.querySelectorAll('.board-image-stage > img')];
+  const total = state.categories.reduce((count, category) =>
+    count + (category.slug === 'reversos' ? Math.min(1, category.cartas.length)
+      : category.slug === 'sinergias' ? category.cartas.length * 2 : category.cartas.length), 0)
+    + boardImages.length;
+  if (!total) throw new Error('No hay cartas ni tableros para exportar.');
+
+  const entries = [];
+  const reportProgress = (name) => progress(entries.length + 1, total, name);
+  for (const category of state.categories) {
+    if (!category.cartas.length) continue;
+    if (category.slug === 'reversos') {
+      const card = category.cartas[0];
+      reportProgress(card.nombre);
+      entries.push({
+        name: `reverso/${safeFilename(card.nombre)}.png`,
+        blob: await createArtworkCardPng(category, card)
+      });
+      continue;
+    }
+
+    for (let index = 0; index < category.cartas.length; index++) {
+      const card = category.cartas[index];
+      const baseName = artworkCardBaseName(category, card, index);
+      if (category.slug === 'sinergias') {
+        const artImage = card.imagen
+          ? await loadImage(assetUrl(category, card.imagen)).catch(error => {
+            throw new Error(`No se puede cargar la ilustración de «${card.nombre}»: ${error.message}`);
+          })
+          : null;
+        for (const [side, label] of [['front', 'anverso'], ['back', 'explicacion']]) {
+          reportProgress(`${card.nombre} · ${label}`);
+          const canvas = document.createElement('canvas');
+          try {
+            drawSynergyFace(canvas, category, card, side, artImage, category.diseno.dpi);
+            entries.push({
+              name: `cartas/sinergias/${baseName}-${label}.png`,
+              blob: await canvasPngWithDpi(canvas, category)
+            });
+          } finally {
+            canvas.width = 0;
+            canvas.height = 0;
+          }
+        }
+        continue;
+      }
+
+      reportProgress(card.nombre);
+      entries.push({
+        name: `cartas/${safeFilename(category.slug)}/${baseName}.png`,
+        blob: await createArtworkCardPng(category, card)
+      });
+    }
+  }
+
+  for (let index = 0; index < boardImages.length; index++) {
+    const image = boardImages[index];
+    const projectPath = image.dataset.projectPath || image.getAttribute('src');
+    if (!projectPath) throw new Error('Uno de los tableros no tiene una ruta de proyecto.');
+    const title = image.closest('.rulebook-board-page')?.querySelector('.board-screen-title')?.textContent
+      || `tablero-${index + 1}`;
+    reportProgress(title);
+    entries.push({
+      name: `tableros/${safeFilename(title)}.png`,
+      blob: await loadProjectAssetBlob(projectPath)
+    });
+  }
+
+  progress(total, total, 'Creando ZIP…');
+  return createStoredZip(entries);
+}
+
 function textBytes(text) {
   return new TextEncoder().encode(text);
 }

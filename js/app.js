@@ -174,6 +174,7 @@ function showFinalPrint() {
 }
 
 async function loadProject(files=null) {
+  $('downloadArtworkButton').disabled = true;
   try {
     if (files) {
       for (const file of state.uploadedFileMap.values()) {
@@ -203,6 +204,7 @@ async function loadProject(files=null) {
     state.rulebook = rulebook;
     await renderRulebookContent(rulebook);
     showCategories();
+    $('downloadArtworkButton').disabled = false;
   } catch (error) {
     console.error(error);
     if (location.protocol === 'file:' && !state.uploadedFiles) {
@@ -250,6 +252,22 @@ $('folderButton').addEventListener('click', () => {
     return;
   }
   loadProject();
+});
+$('downloadArtworkButton').addEventListener('click', async () => {
+  const button = $('downloadArtworkButton');
+  button.disabled = true;
+  try {
+    const archive = await createArtworkArchive((current, total, name) => {
+      setStatus(`Preparando PNG ${current} de ${total}: ${name}…`);
+    });
+    downloadBlob(archive, 'ese-gato-es-mio-arte-png.zip');
+    setStatus('ZIP descargado con las cartas, el reverso y los tableros en PNG.');
+  } catch (error) {
+    console.error(error);
+    setStatus(error.message || 'No se pudo preparar el ZIP con el arte.', true);
+  } finally {
+    button.disabled = !state.categories.length;
+  }
 });
 $('projectFolderInput').addEventListener('change', event => {
   if (event.target.files && event.target.files.length) {
