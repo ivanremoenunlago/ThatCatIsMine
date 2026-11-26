@@ -107,7 +107,7 @@ function artworkCardBaseName(category, card, index) {
   return `${safeFilename(card.nombre)}${variant}`;
 }
 
-function createStoredZip(entries) {
+async function createStoredZip(entries) {
   if (!entries.length) throw new Error('No hay imágenes para incluir en el ZIP.');
   if (entries.length > 0xFFFF) throw new Error('El ZIP no puede contener más de 65535 archivos.');
 
