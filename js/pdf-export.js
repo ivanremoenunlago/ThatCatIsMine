@@ -32,10 +32,14 @@ function cardTypeCount(category) {
 }
 
 async function canvasPngWithDpi(canvas, category) {
+  return canvasPngBlobWithDpi(canvas, category.diseno.dpi);
+}
+
+async function canvasPngBlobWithDpi(canvas, dpi) {
   const blob = await new Promise(resolve => canvas.toBlob(resolve, 'image/png'));
   if (!blob) throw new Error('No se pudo generar el PNG.');
   const bytes = new Uint8Array(await blob.arrayBuffer());
-  const pixelsPerMeter = Math.round(category.diseno.dpi / 0.0254);
+  const pixelsPerMeter = Math.round(dpi / 0.0254);
   return new Blob([insertPhysChunk(bytes, pixelsPerMeter, pixelsPerMeter)], {type: 'image/png'});
 }
 
@@ -183,23 +187,58 @@ async function createStoredZip(entries) {
   return new Blob([...zipParts, ...directoryParts, endRecord], {type: 'application/zip'});
 }
 
-async function loadProjectAssetBlob(projectPath) {
-  if (state.uploadedFiles) {
-    const file = state.uploadedFileMap.get(normalizeProjectPath(projectPath).toLowerCase());
-    if (!file) throw new Error(`No se encontró ${projectPath}. Selecciona la carpeta raíz del proyecto.`);
-    return file;
+async function createBoardArtworkPng(page) {
+  if (typeof window.html2canvas !== 'function') {
+    throw new Error('No se pudo cargar el componente necesario para exportar los tableros como PNG. Recarga la página e inténtalo de nuevo.');
   }
-  const response = await fetch(new URL(projectPath, location.href));
-  if (!response.ok) throw new Error(`No se pudo leer ${projectPath} (${response.status}).`);
-  return response.blob();
+  const panel = page.closest('.rulebook-panel');
+  if (!panel) throw new Error('No se encontró el panel de los tableros.');
+  const wasHidden = panel.hidden;
+  const previousStyle = panel.style.cssText;
+  if (wasHidden) {
+    panel.hidden = false;
+    panel.style.cssText = `${previousStyle};position:fixed;left:0;top:-10000px;width:297mm;max-width:none;margin:0;z-index:-1;pointer-events:none;`;
+  }
+  page.classList.add('pdf-export-page');
+  let canvas = null;
+  try {
+    if (document.fonts && document.fonts.ready) await document.fonts.ready;
+    await Promise.all([...page.querySelectorAll('img')].map(image =>
+      waitForImageLoad(image, `No se pudo cargar una imagen del tablero: ${image.src}`)
+    ));
+    const width = Math.round(297 * 96 / 25.4);
+    const height = Math.round(210 * 96 / 25.4);
+    canvas = await window.html2canvas(page, {
+      backgroundColor: '#fffdf8',
+      scale: 300 / 96,
+      logging: false,
+      useCORS: true,
+      width,
+      height,
+      windowWidth: width,
+      windowHeight: height
+    });
+    if (!canvas.width || !canvas.height) throw new Error('El tablero se ha renderizado vacío.');
+    return await canvasPngBlobWithDpi(canvas, 300);
+  } finally {
+    if (canvas) {
+      canvas.width = 0;
+      canvas.height = 0;
+    }
+    page.classList.remove('pdf-export-page');
+    if (wasHidden) {
+      panel.hidden = true;
+      panel.style.cssText = previousStyle;
+    }
+  }
 }
 
 async function createArtworkArchive(progress) {
-  const boardImages = [...document.querySelectorAll('.board-image-stage > img')];
+  const boardPages = [...document.querySelectorAll('.rulebook-board-page')];
   const total = state.categories.reduce((count, category) =>
     count + (category.slug === 'reversos' ? Math.min(1, category.cartas.length)
       : category.slug === 'sinergias' ? category.cartas.length * 2 : category.cartas.length), 0)
-    + boardImages.length;
+    + boardPages.length;
   if (!total) throw new Error('No hay cartas ni tableros para exportar.');
 
   const entries = [];
@@ -250,16 +289,14 @@ async function createArtworkArchive(progress) {
     }
   }
 
-  for (let index = 0; index < boardImages.length; index++) {
-    const image = boardImages[index];
-    const projectPath = image.dataset.projectPath || image.getAttribute('src');
-    if (!projectPath) throw new Error('Uno de los tableros no tiene una ruta de proyecto.');
-    const title = image.closest('.rulebook-board-page')?.querySelector('.board-screen-title')?.textContent
+  for (let index = 0; index < boardPages.length; index++) {
+    const page = boardPages[index];
+    const title = page.querySelector('.board-screen-title')?.textContent
       || `tablero-${index + 1}`;
     reportProgress(title);
     entries.push({
       name: `tableros/${safeFilename(title)}.png`,
-      blob: await loadProjectAssetBlob(projectPath)
+      blob: await createBoardArtworkPng(page)
     });
   }
 
