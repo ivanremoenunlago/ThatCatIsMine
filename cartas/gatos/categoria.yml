@@ -74,16 +74,16 @@ cartas:
     imagen: "imagenes/gato_gordo.png"
     sofa: 6
     salon: 2
-    habilidad: "Ya si eso, mañana"
+    habilidad: "¡Dame de comer!"
     recordatorio: "Ocupa 2 plazas del Sofá"
-    descripcion: "S decides saltarte tu fase de acción, mira en secreto la primera carta del mazo. Puedes dejarla arriba o ponerla en el fondo."
+    descripcion: "Una vez por turno, cuando gastes una acción para robar 1 carta, roba 2 en su lugar."
     sinergia: "Gato Desnutrido — ¡Que me aplastas!"
   - nombre: "Gato Desnutrido"
     imagen: "imagenes/gato_desnutrido.png"
     sofa: 1
     salon: 1
     habilidad: "A pan y agua"
-    descripcion: "Si tienes la mano vacía, obtiene +2 de prestigio."
+    descripcion: "Si tienes 1 o 2 cartas en la mano, este gato obtiene +1 de prestigio. Si tienes la mano vacía, obtiene +2."
     sinergia: "Gato Gordo — ¡Que me aplastas!"
   - nombre: "Gato de Barrio"
     imagen: "imagenes/gato_de_barrio_maton.png"
@@ -111,7 +111,7 @@ cartas:
     sofa: 3
     salon: 1
     habilidad: "A ver qué hay"
-    descripcion: "Después de la Fase de Robo, puedes descartar 1 carta para mirar las 3 primeras cartas del mazo y quedarte con 1."
+    descripcion: "Antes de tu Fase de Acción, puedes descartar 1 carta de tu mano para mirar en secreto las 2 primeras cartas del mazo. Quédate con 1 y devuelve la otra a la parte superior."
     sinergia: "Gato Cotilla — Socios de información"
   - nombre: "Gato Previsor"
     imagen: "imagenes/gato_metodico.png"
@@ -129,8 +129,8 @@ cartas:
     sinergia: "Gato Previsor — Control de inventario"
   - nombre: "Gata Envidiosa"
     imagen: "imagenes/gata_envidiosa.png"
-    sofa: 4
-    salon: 2
+    sofa: 3
+    salon: 1
     habilidad: "Si yo no lo tengo…"
     descripcion: "Tus ataques contra estructuras reciben +1 de daño."
     sinergia: "Gato Mapache — Saqueadores envidiosos"
@@ -207,6 +207,6 @@ cartas:
     imagen: "imagenes/gato_victimista.png"
     sofa: 3
     salon: 1
-    habilidad: "¡Déjame acabar!"
-    descripcion: "Si un rival cancela un Evento tuyo con Flús-Flús, ese rival descarta 1 carta adicional."
+    habilidad: "¡No me quites a mis amigos!"
+    descripcion: "Cuando un rival capture con un ataque a otro gato de tu Sofá, roba 1 carta. Si captura al propio Victimista de tu Sofá, roba 3 cartas."
     sinergia: "Gato Hiperactivo — ¿Por qué yo?"

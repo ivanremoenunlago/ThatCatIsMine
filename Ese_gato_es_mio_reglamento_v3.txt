@@ -96,11 +96,13 @@ corresponde al evento de inmovilización acordado.
 GATOS
 
 Gato Gordo
-Descripción: Ocupa 2 espacios en el Sofá. No es inmune a Robo Felino ni
-Puerta Gatera.
+Descripción: Ocupa 2 espacios en el Sofá. Una vez por turno, cuando gastes
+una acción para robar 1 carta, roba 2 en su lugar. No es inmune a Robo Felino
+ni Puerta Gatera.
 
 Gato Desnutrido
-Descripción: Si no tienes cartas en la mano, obtiene +2 puntos de prestigio.
+Descripción: Si tienes 1 o 2 cartas en la mano, obtiene +1 punto de prestigio.
+Si tienes la mano vacía, obtiene +2. Con 3 o más cartas no obtiene este bono.
 
 Gato de Barrio (Matón)
 Descripción: Obtienes +1 de potencia al atacar.
@@ -112,7 +114,9 @@ Gato Cotilla
 Descripción: Cuando te ataquen, puedes descartar 1 carta para revelar el ataque y sus apoyos antes de defenderte.
 
 Gato Curioso
-Descripción: Después de tu Fase de Robo, puedes descartar 1 carta para mirar las 3 primeras del mazo y quedarte con 1.
+Descripción: Antes de tu Fase de Acción, puedes descartar 1 carta para mirar
+en secreto las 2 primeras del mazo. Quédate con 1 y devuelve la otra a la
+parte superior. Con Socios de información mira 3 y conserva el descarte.
 
 Gato Metódico
 Descripción: Si tienes menos de 3 cartas al reponer tu mano, roba hasta tener 4.
@@ -121,7 +125,8 @@ Gato Acaparador
 Descripción: Aumenta tu límite de mano de 7 a 9 cartas.
 
 Gata Envidiosa
-Descripción: Obtienes +1 de potencia al atacar estructuras.
+Descripción: Obtienes 3 puntos de prestigio en el Sofá y 1 en el Salón.
+Tus ataques contra estructuras reciben +1 de potencia.
 
 Mamá Gata
 Descripción: Mientras esté en el Sofá, cada otro gato de tu Sofá obtiene +1 de prestigio. Con la sinergia Mamá y Bebé, el Gato Bebé obtiene +2 en lugar de +1.
@@ -149,14 +154,16 @@ Descripción: Solo en tu Sofá: da 7 de prestigio y cancela los Eventos cancelab
 lo elijan como objetivo. Acompañado: da 0 y pierde esa protección. La Siesta
 anula su protección, pero no cambia su prestigio ni su condición de solo.
 
-Gato Escalador
+Gato Hiperactivo
 Descripción: Antes de usar tus acciones, puedes realizar 1 movimiento gatuno adicional.
 
 Gato Mapache
 Descripción: Puedes recuperar la última carta del descarte en lugar de tu robo inicial y sus bonificaciones.
 
 Gato Victimista
-Descripción: Si un rival cancela un Evento tuyo con Flús-Flús, ese rival descarta 1 carta adicional.
+Descripción: Cuando un rival capture con un ataque a otro gato de tu Sofá,
+roba 1 carta. Si captura al propio Victimista de tu Sofá, roba 3 cartas.
+Solo se activa por una captura mediante ataque exitoso contra un gato del Sofá.
 
 ATAQUES
 
@@ -228,13 +235,18 @@ Comedero Automático
 Descripción: Añade 1 carta a tu robo inicial. Se destruye si recibe un ataque exitoso.
 
 Rascador de Sisal
-Descripción: Una vez por turno, al declarar un ataque, puedes descartar 1 carta de tu mano para sumar +1 a su potencia. Decide antes de que el rival elija su defensa.
+Descripción: Antes de la Fase de Acción, una vez por turno, puedes descartar
+1 carta. Tu primer ataque posterior de este turno recibe +1 de potencia.
+Puedes activarlo aunque no ataques o se omita la Fase de Acción.
 
 Arenero
 Descripción: Cuando descartes cartas de tu mano, colócalas boca arriba sobre el Arenero. Justo antes de tu fase de cierre, si hay 3 o más, puedes devolver 1 a tu mano y enviar todas las demás al descarte común. Un ataque exitoso destruye el Arenero. Si sale de juego, todas las cartas que tenga encima van al descarte común.
 
 Cama de Peluche
-Descripción: El gato junto a esta cama no puede ser atacado ni movido. Descarta la cama al inicio de tu próximo turno.
+Descripción: Hasta el inicio de tu próximo turno, los gatos de tu Sofá no
+pueden ser atacados directamente ni movidos por ti o por efectos rivales.
+Los gatos del Salón no quedan protegidos. Sabotaje Vecinal puede destruir la
+Cama. Descarta la Cama al inicio de ese turno.
 
 EVENTOS · INDIVIDUALES Y REACCIONES
 
@@ -270,7 +282,10 @@ Robo Felino
 Descripción: Roba 1 gato del Salón rival (no del Sofá) y llévalo a tu casa.
 
 Apuntar con Láser Infrarrojo
-Descripción: Realiza 1 movimiento o intercambio entre el Sofá y el Salón de una casa, tuya o rival.
+Descripción: Durante tu Fase de Acción, mueve 1 gato de una casa rival entre
+su Sofá y su Salón, o intercambia 1 gato de cada zona. Cuesta 1 acción.
+Antes de tu movimiento gatuno, puedes jugar esta carta para realizar 1
+movimiento adicional en tu casa sin gastar acción.
 
 ¡Pspspsps!
 Descripción: Busca desde arriba el primer gato del mazo, llévalo a tu casa y baraja el mazo. Si no hay gatos, baraja y roba 1 carta.
@@ -337,11 +352,12 @@ cuenta como un gato de tu casa. Gato Gordo cuenta como 1 gato, aunque ocupe
 2 espacios en el Sofá.
 
 Prestigio base según las categorías YAML vigentes (Sofá / Salón):
-Gato Gordo 6/2; Gato Desnutrido 1/1; Gato de Barrio (Matón) 2/1;
+Gato Gordo 6/2; Gato Desnutrido 1/1 con 3 o más cartas, 2/1 con 1 o 2,
+3/1 con 0; Gato de Barrio (Matón) 2/1;
 Gato Territorial 2/1; Gato Cotilla 3/1; Gato Curioso 3/1;
-Gato Metódico 3/1; Gato Acaparador 3/1; Gata Envidiosa 4/2;
+Gato Metódico 3/1; Gato Acaparador 3/1; Gata Envidiosa 3/1;
 Mamá Gata 2/1; Gato Bebé 1/1; Gato Diurno 3/1; Gato Nocturno 3/1;
-cada Gato Trillizo 2/1; Gato Escalador 3/1; Gato Mapache 2/1;
+cada Gato Trillizo 2/1; Gato Hiperactivo 3/1; Gato Mapache 2/1;
 Gato Victimista 3/1. Gato Solitario da 7 si está solo en el Sofá, 0 si
 está acompañado y 2 en el Salón.
 
@@ -388,12 +404,17 @@ Siesta y Huelga de Gatos. Después resuelve Ronroneo, si corresponde.
      cambia el objetivo a 4 y Control de Inventario a 5. Usa el mayor.
 
 3. FASE DE ACCIÓN
-Antes de gastar acciones, puedes activar estas habilidades en este orden.
-3.1. Curioso. Descarta 1, mira las 3 primeras y quédate con 1.
-3.2. Trillizos. Descarta y roba tantas cartas como Trillizos tengas
+Antes de gastar acciones, resuelve el Rascador y decide si omitir esta fase.
+Después, si continúas, el orden es:
+3.1. Hiperactivo. Realiza 1 movimiento gatuno adicional.
+3.2. Curioso. Descarta 1, mira las 2 primeras y quédate con 1.
+3.3. Trillizos. Descarta y roba tantas cartas como Trillizos tengas
      en el Sofá. Una activación conjunta por turno.
-3.3. Escalador. Realiza 1 movimiento gatuno adicional.
-3.4. Acciones. Empiezas con 1 acción principal. Puedes jugar cartas o declarar ataques y encadenar cartas que concedan acciones adicionales. El Rascador se activa al declarar el ataque elegido.
+3.4. Acciones. Empiezas con 1 acción principal. Puedes jugar cartas,
+     declarar ataques o gastar 1 acción para robar 1 carta. Puedes encadenar
+     cartas que concedan acciones adicionales.
+Al llegar a cada habilidad se comprueba qué gatos están en tu Sofá, por lo que
+un Curioso o un Trillizo que suba con Hiperactivo puede participar ese turno.
 
 4. MOVIMIENTO GATUNO OPCIONAL
 Sube 1 gato, baja 1 gato o intercambia 1 gato de tu Sofá por 1 de tu
@@ -433,8 +454,8 @@ Se pueden guardar las cartas entre turnos, respetando el límite de mano.
 Las acciones obtenidas se utilizan en la Fase de Acción actual.
 Pienso Premium también concede una acción, pero sigue siendo Consumible.
 
-Para Curioso se propone dejar las cartas no elegidas en el fondo, en el
-orden que elijas. Si quedan menos de 3, mira las disponibles. Si eliges
+Para Curioso se propone dejar las cartas no elegidas arriba del mazo, en el
+orden original. Si quedan menos de 2, mira las disponibles. Si eliges
 un gato, colócalo en tu casa. No vuelvas a comprobar la reposición después
 de Curioso o Trillizos. Para pagar sus costes debes tener cartas suficientes.
 Una habilidad adquirida después de su momento espera al siguiente turno.
@@ -491,8 +512,10 @@ cada carta cuando termina de resolverse o queda cancelada. Así se identifica
 la última carta del descarte para Mapache. Ovillo no puede recuperarse a
 sí mismo mientras su efecto está pendiente.
 
-Victimista se activa cuando un Evento tuyo queda efectivamente cancelado
-por un Flús-Flús rival. Un intento de cancelación que se anula no lo activa.
+Victimista roba 1 carta si un rival captura mediante un ataque exitoso a otro
+gato de tu Sofá. Si el gato capturado es el propio Victimista, roba 3 cartas.
+El efecto se comprueba justo antes de la captura y resuelve el robo antes de
+comprobar la victoria.
 
 8.4. Victoria
 
@@ -589,7 +612,7 @@ las necesarias, descarta las que tenga.
 Huelga de Gatos
 Hasta el inicio de tu próximo turno, ningún gato puede cambiar entre el
 Sofá y el Salón ni cambiar de casa. Bloquea el movimiento habitual,
-Escalador, Láser, Puerta Gatera y Perro del Vecino cuando intenten mover
+Hiperactivo, Láser, Puerta Gatera y Perro del Vecino cuando intenten mover
 gatos que ya pertenecen a una casa. Robo Felino sí puede traer un gato
 rival a la casa propia: cuenta como entrada de un gato nuevo.
 Los gatos nuevos que se obtengan del mazo, por un efecto o en combate
@@ -615,16 +638,17 @@ Estas son las nueve sinergias conservadas para esta edición:
 - Veteranos del barrio: Matón + Territorial. Se anulan sus bonificaciones
   individuales y la pareja obtiene +2 de prestigio en total.
 - Socios de información: Cotilla + Curioso. Cotilla no descarta para usar
-  su habilidad de información. Curioso mira 4 cartas en vez de 3.
+  su habilidad de información. Curioso mira 3 cartas y conserva el descarte.
+  Devuelve las otras dos a la parte superior del mazo en su orden original.
 - Control de inventario: Metódico + Acaparador. Si después del robo inicial tienes menos de 3 cartas, repón hasta 5. Este objetivo sustituye al de Metódico.
 - Saqueadores envidiosos: Envidiosa + Mapache. Al destruir una estructura
   rival con un ataque, puedes descartar 1 carta para recuperar esa estructura
   del descarte.
 - Pareja yin-yang: Diurno + Nocturno. La pareja obtiene +1 de prestigio
   adicional en total.
-- ¡Porque solo a mí!: Victimista + Escalador. Si ambos están en el Sofá al
-  inicio y Victimista sale durante tu turno, roba 1 carta. Victimista no puede
-  volver al Sofá ese turno.
+- ¿Por qué yo?: Victimista + Hiperactivo. Si ambos están en el Sofá al inicio
+  y el Victimista acaba en el Salón al finalizar la ventana de movimientos de
+  ese turno, roba 1 carta. Puede volver al Sofá ese turno.
 - Los Trillizos: los tres Trillizos en el Sofá. Obtienes +2 de prestigio
   además de los puntos base de sus cartas.
 - Mamá y Bebé: Mamá Gata + Gato Bebé. Si ambos están en el Sofá, el Bebé
@@ -656,7 +680,7 @@ Debes tener cartas suficientes para pagar el descarte completo.
 
 ¿Una acción extra permite otro movimiento gatuno habitual?
 No. Permite jugar otra carta o declarar otro ataque. Los movimientos
-adicionales necesitan un efecto que los conceda, como Escalador o Láser.
+adicionales necesitan un efecto que los conceda, como Hiperactivo o Láser.
 
 ¿Puedo guardar varias Sobredosis para usarlas en el mismo turno?
 Sí. Se permite esta acumulación en la mano y su uso encadenado. Debes
@@ -686,10 +710,10 @@ deben seguir en tu Sofá. Para esta prueba, si cualquiera sale del Sofá o
 cambia de casa antes de ese momento, se pierde la recompensa de ambos,
 aunque el gato vuelva. Descarta Ronroneo cuando pierda esa condición.
 
-¿Qué significa «el gato junto a la cama»?
-Al colocar la Cama de Peluche, sitúala junto al gato que protege, de forma
-que sea inequívoco. Para esta prueba queda vinculada a ese gato hasta
-que se retire. No se reasigna por acercar físicamente otro gato.
+¿Qué significa que la Cama protege todo el Sofá?
+Protege a todos los gatos que estén en el Sofá del dueño, en cada momento,
+hasta el inicio de su siguiente turno. No protege al Salón, no inmoviliza a
+los gatos ni impide sus movimientos por Láser o Perro del Vecino.
 
 ¿Fortaleza bloquea mis propios Eventos sobre mis gatos?
 Fortaleza solo protege frente a ataques y Eventos individuales rivales. Bloquea también
@@ -740,9 +764,9 @@ tras resolver cada efecto completo y sus respuestas.
 1. Inicio. Caducan los efectos temporales y se resuelven recompensas como Ronroneo.
 2. Robo inicial de 1 carta con un máximo de +1 en bonificaciones, o Mapache.
    Después, si tienes menos de 3 cartas, repón hasta 3, 4 o 5 según corresponda.
-3. Antes de gastar acciones: Curioso → Trillizos → Escalador. Luego juega
-   1 carta o ataca por cada acción disponible. Al declarar un ataque puedes
-   pagar el coste del Rascador. Resuelve las respuestas antes de continuar.
+3. Antes de gastar acciones: Rascador → decide si omites la fase → Hiperactivo
+   → Curioso → Trillizos. Luego juega 1 carta, ataca o roba 1 carta por cada
+   acción disponible. Resuelve las respuestas antes de continuar.
 4. Movimiento habitual opcional: sube, baja o intercambia un gato en tu casa.
 4.1. Arenero: con 3 o más cartas encima puedes recuperar 1 y descartar el resto.
 5. Cierre: descarta hasta 7 (9 con Acaparador). Terminan los efectos del turno.
@@ -767,7 +791,7 @@ GATOS · 20
   1 × Gato Nocturno (Negro)
   3 × Gato Trillizo
   1 × Gato Solitario
-  1 × Gato Escalador
+  1 × Gato Hiperactivo
   1 × Gato Mapache
   1 × Gato Victimista
 

@@ -105,13 +105,14 @@ corresponde al evento de inmovilización acordado.
 GATOS
 
 Gato Gordo
-Habilidad: Ya si eso, mañana.
+Habilidad: ¡Dame de comer!
 Recordatorio: Ocupa 2 plazas del Sofá.
-Descripción: Si está en tu Sofá y decides saltarte tu fase de acción, mira
-en secreto la primera carta del mazo. Puedes dejarla arriba o ponerla en el fondo.
+Descripción: Una vez por turno, cuando gastes una acción para robar 1 carta,
+roba 2 en su lugar.
 
 Gato Desnutrido
-Descripción: Si no tienes cartas en la mano, obtiene +2 puntos de prestigio.
+Descripción: Si tienes 1 o 2 cartas en la mano, obtiene +1 punto de prestigio.
+Si tienes la mano vacía, obtiene +2.
 
 Gato de Barrio
 Descripción: Obtienes +1 de potencia al atacar.
@@ -125,7 +126,9 @@ Descripción: Después de elegir tu defensa, puedes descartar 1 carta para
 revelar el Ataque y sus Apoyos a toda la mesa.
 
 Gato Curioso
-Descripción: Después de tu Fase de Robo, puedes descartar 1 carta para mirar las 3 primeras del mazo y quedarte con 1.
+Descripción: Antes de tu Fase de Acción, puedes descartar 1 carta para mirar
+en secreto las 2 primeras del mazo. Quédate con 1 y devuelve la otra a la
+parte superior.
 
 Gato Previsor
 Descripción: Si tienes menos de 3 cartas al reponer tu mano, roba hasta tener 4.
@@ -134,7 +137,8 @@ Gata Acaparadora
 Descripción: Aumenta tu límite de mano de 7 a 9 cartas.
 
 Gata Envidiosa
-Descripción: Obtienes +1 de potencia al atacar estructuras.
+Descripción: Obtienes 3 puntos de prestigio en el Sofá y 1 en el Salón.
+Tus ataques contra estructuras reciben +1 de potencia.
 
 Mamá Gata
 Descripción: Mientras esté en el Sofá, cada otro gato de tu Sofá obtiene +1
@@ -173,9 +177,9 @@ Gato Mapache
 Descripción: Puedes recuperar la última carta del descarte en lugar de tu robo inicial y sus bonificaciones.
 
 Gato Victimista
-Habilidad: ¡Déjame acabar!
-Descripción: Si un rival cancela un Evento tuyo con Flús-Flús, ese rival
-descarta 1 carta adicional.
+Habilidad: ¡No me quites a mis amigos!
+Descripción: Cuando un rival capture con un ataque a otro gato de tu Sofá,
+roba 1 carta. Si captura al propio Victimista, roba 3 cartas.
 
 ATAQUES
 
@@ -258,11 +262,10 @@ descartan normalmente. Si el Arenero sale de juego, todas sus cartas van
 al descarte común; un ataque exitoso lo destruye.
 
 Cama de Peluche
-Descripción: Pon la Cama en su sitio habitual; protege al gato del Sofá que
-quede más cerca. Puedes reordenar los gatos del Sofá para decidir quién queda
-más cerca, incluso durante Huelga; es solo colocación, no movimiento entre
-zonas. El protegido no puede ser atacado ni movido con efectos de juego.
-Descarta la Cama al inicio de tu próximo turno.
+Descripción: Hasta el inicio de tu próximo turno, los gatos de tu Sofá no
+pueden ser atacados directamente ni movidos por ti o por efectos rivales.
+La protección no alcanza al Salón. Sabotaje Vecinal puede destruir la Cama.
+Descártala al inicio de ese turno.
 
 EVENTOS · INDIVIDUALES Y REACCIONES
 
@@ -303,8 +306,10 @@ Robo Felino
 Descripción: Roba 1 gato del Salón rival (no del Sofá) y llévalo a tu casa.
 
 Apuntar con Láser Infrarrojo
-Descripción: Elige tu casa o la de un rival. Mueve 1 gato entre su Sofá y
-su Salón, o intercambia 1 gato de su Sofá por 1 de su Salón.
+Descripción: Durante tu Fase de Acción, mueve 1 gato de una casa rival entre
+su Sofá y su Salón, o intercambia 1 gato de cada zona. Cuesta 1 acción.
+Antes de tu movimiento gatuno, puedes jugar esta carta para realizar 1
+movimiento adicional en tu casa sin gastar acción.
 
 ¡Pspspsps!
 Descripción: Busca desde arriba en el mazo hasta encontrar el primer gato.
@@ -378,9 +383,10 @@ cuenta como un gato de tu casa. Gato Gordo cuenta como 1 gato, aunque ocupe
 2 espacios en el Sofá.
 
 Prestigio base según las categorías YAML vigentes (Sofá / Salón):
-Gato Gordo 6/2; Gato Desnutrido 1/1; Gato de Barrio 2/1;
+Gato Gordo 6/2; Gato Desnutrido 1/1 con 3 o más cartas, 2/1 con 1 o 2,
+3/1 con 0; Gato de Barrio 2/1;
 Gato Territorial 2/1; Gato Cotilla 3/1; Gato Curioso 3/1;
-Gato Previsor 3/1; Gata Acaparadora 3/1; Gata Envidiosa 4/2;
+Gato Previsor 3/1; Gata Acaparadora 3/1; Gata Envidiosa 3/1;
 Mamá Gata 2/1; Gato Bebé 1/1; Gato Diurno 3/1; Gato Nocturno 3/1;
 cada Gato Trillizo 2/1; Gato Hiperactivo 3/1; Gato Mapache 2/1;
 Gato Victimista 3/1. Gato Solitario da 7 si está solo en el Sofá, 0 si
@@ -438,19 +444,19 @@ Siesta y Huelga de Gatos. Después resuelve Ronroneo, si corresponde.
      1 carta para que tu primer ataque posterior reciba +1 de potencia.
      Puedes pagarlo aunque no ataques o saltes la fase.
 2.4. Curioso. Antes de la Fase de Acción, puedes descartar 1 carta, mirar
-     las 3 primeras y elegir 1. Socios de información: mira 4; Cotilla no descarta.
+     las 2 primeras y elegir 1. Socios de información: mira 3.
+     Cotilla no descarta.
 2.5. Trillizos. Antes de la Fase de Acción, una vez por turno, descarta y
      roba tantas cartas como Trillizos tengas en el Sofá. Paga todo el descarte.
 2.6. Hiperactivo. Antes de la Fase de Acción, una vez por turno, sube 1 gato
      del Salón al Sofá, baja 1 del Sofá al Salón o intercambia 1 de cada zona.
 
 3. FASE DE ACCIÓN · PUEDES OMITIRLA
-Decide si omites la fase antes de resolver Curioso, Trillizos o Hiperactivo.
-Si la omites, no uses esas habilidades; si Gordo está en tu Sofá, mira en
-secreto la primera carta del mazo y déjala arriba o ponla en el fondo.
-Si actúas, empiezas con 1 acción principal: juega 1 carta o declara
-1 ataque por acción. Si ya actuaste y dejas acciones extra sin gastar, no
-cuenta como saltarse la fase y Gordo no se activa.
+Resuelve el Rascador y decide si omites la fase antes de Hiperactivo,
+Curioso y Trillizos. Si continúas, el orden es Hiperactivo → Curioso →
+Trillizos → Fase de Acción. Al llegar a cada habilidad se comprueba qué gatos
+están en tu Sofá. Empiezas con 1 acción principal: puedes jugar 1 carta,
+declarar 1 ataque o gastar 1 acción para robar 1 carta.
 Resuelve cada acción y sus respuestas antes de continuar. Coloca los gatos
 recibidos y comprueba la victoria; puedes terminar dejando acciones extra
 sin gastar. Eso no cuenta como saltarse la fase ni activa al Gordo.
@@ -557,8 +563,9 @@ cada carta cuando termina de resolverse o queda cancelada. Así se identifica
 la última carta del descarte para Mapache. Ovillo no puede recuperarse a
 sí mismo mientras su efecto está pendiente.
 
-Victimista se activa cuando un Evento tuyo queda efectivamente cancelado
-por un Flús-Flús rival. Un intento de cancelación que se anula no lo activa.
+Victimista roba 1 carta si un rival captura mediante un ataque exitoso a otro
+gato de tu Sofá. Si el rival captura al propio Victimista, roba 3 cartas.
+El robo se resuelve antes de comprobar la victoria.
 
 8.4. Victoria
 
@@ -692,14 +699,17 @@ Estas son las nueve sinergias conservadas para esta edición:
 - Veteranos del barrio: Matón + Territorial. Se anulan sus bonificaciones
   individuales y la pareja obtiene +2 de prestigio en total.
 - Socios de información: Cotilla + Curioso. Cotilla usa «¿Qué tramas?» sin
-  descartar. Curioso mira 4 cartas con «A ver qué hay» en vez de 3 y conserva
-  su coste.
+  descartar. Curioso mira 3 cartas con «A ver qué hay» y conserva su coste.
+  Devuelve las otras dos a la parte superior en su orden original.
 - Control de inventario: Previsor + Acaparadora. Si después del robo inicial tienes menos de 3 cartas, repón hasta 5. Este objetivo sustituye al de Previsor.
 - Saqueadores envidiosos: Envidiosa + Mapache. Al destruir una estructura
   rival con un ataque, puedes descartar 1 carta para recuperar esa estructura
   del descarte.
 - Pareja yin-yang: Diurno + Nocturno. La pareja obtiene +1 de prestigio
   adicional en total.
+- ¿Por qué yo?: Victimista + Hiperactivo. Si ambos estaban al inicio en el
+  Sofá y el Victimista acaba en el Salón al finalizar la ventana de movimientos,
+  roba 1 carta. Puede volver al Sofá ese turno.
 - ¿Por qué yo?: Victimista + Hiperactivo. Si ambos están en el Sofá al
   inicio y Victimista sale durante tu turno, roba 1 carta. Victimista no puede
   volver al Sofá ese turno.
@@ -765,11 +775,10 @@ deben seguir en tu Sofá. Para esta prueba, si cualquiera sale del Sofá o
 cambia de casa antes de ese momento, se pierde la recompensa de ambos,
 aunque el gato vuelva. Descarta Ronroneo cuando pierda esa condición.
 
-¿Qué significa «el gato junto a la cama»?
-Coloca la Cama de Peluche en su sitio habitual. El gato del Sofá que quede
-más cerca es el protegido. Puedes reordenar físicamente los gatos dentro
-del Sofá, incluso durante Huelga, para decidir cuál queda junto a la Cama;
-esto solo cambia su colocación y no cuenta como movimiento entre zonas.
+¿Qué significa que la Cama protege todo el Sofá?
+Hasta el inicio de tu próximo turno, protege a todos los gatos que estén
+en tu Sofá frente a ataques directos y movimientos propios o rivales. No
+protege al Salón. Sabotaje Vecinal puede destruir la Cama.
 
 ¿Qué protege la Fortaleza Gatuna?
 Protege a tus gatos de ataques directos, incluidos los que estén en el
@@ -900,8 +909,8 @@ Si pierdes el turno completo, se omiten todos los cuadros, incluida la victoria.
                               ↓
 ┌───────────────────────────────────────────────────────────┐
 │                2.4. CURIOSO · OPCIONAL                    │
-│ Antes de la Fase de Acción, descarta 1, mira las 3        │
-│ primeras y elige 1. Socios de información: mira 4;        │
+│ Antes de la Fase de Acción, descarta 1, mira las 2        │
+│ primeras y elige 1. Socios de información: mira 3;        │
 │ Cotilla no descarta.                                      │
 └───────────────────────────────────────────────────────────┘
                               ↓
@@ -920,21 +929,18 @@ Si pierdes el turno completo, se omiten todos los cuadros, incluida la victoria.
                               ↓
 ┌───────────────────────────────────────────────────────────┐
 │          3. FASE DE ACCIÓN · PUEDES OMITIRLA              │
-│ Decide antes de 2.4–2.6 si omites esta fase.              │
-│ Si la omites, no uses esas habilidades.                  │
-│ Con Gordo en el Sofá, mira la primera carta:             │
-│ déjala arriba o ponla al fondo del mazo.                 │
-│ Si omites, pasa al movimiento; si actúas, sigue abajo.   │
+│ Decide si omites antes de resolver las habilidades.       │
+│ Si continúas: Rascador → Hiperactivo → Curioso →         │
+│ Trillizos → Fase de Acción.                               │
+│ Al llegar a cada habilidad se comprueba el estado actual. │
 └───────────────────────────────────────────────────────────┘
                               ↓
 ┌───────────────────────────────────────────────────────────┐
 │                    3.1. USO DE ACCIONES                   │
 │              Empiezas con 1 acción principal.             │
-│        Juega 1 carta o declara 1 ataque por acción.       │
+│ Juega 1 carta, declara 1 ataque o roba 1 carta por acción.│
 │    Puedes encadenar cartas que concedan acciones extra.   │
 │ Resuelve cada efecto y sus respuestas antes de continuar. │
-│ Dejar acciones extra sin gastar no activa la habilidad    │
-│ del Gordo.                                                │
 └───────────────────────────────────────────────────────────┘
                               ↓
 ┌───────────────────────────────────────────────────────────┐

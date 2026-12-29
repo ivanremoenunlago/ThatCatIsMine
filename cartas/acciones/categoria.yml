@@ -126,7 +126,7 @@ cartas:
     tipo: "accion"
     copias: 2
     marca_flush: true
-    descripcion: "Elige tu casa o la de un rival. Mueve o intercambia 1 gato entre el sofá y el salón."
+    descripcion: "Durante tu Fase de Acción, mueve 1 gato de una casa rival entre su Sofá y su Salón, o intercambia 1 gato de cada zona de esa casa. Cuesta 1 acción. Antes de tu movimiento gatuno, puedes jugar esta carta para realizar 1 movimiento adicional en tu casa sin gastar acción."
   - nombre: "¡Pspspsps!"
     imagen: "imagenes/pspspsps.png"
     tipo: "accion"

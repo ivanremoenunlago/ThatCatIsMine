@@ -23,7 +23,7 @@ cartas:
     gatos: ["Gato de Barrio", "Gato Territorial"]
     imagen: "veteranos_del_barrio.png"
   - nombre: "Socios de información"
-    descripcion: "El Cotilla puede usar «¿Qué tramas?» sin descartar. Curioso mira 4 cartas en vez de 3 al usar «A ver qué hay»; conserva su coste de descarte."
+    descripcion: "El Cotilla puede usar «¿Qué tramas?» sin descartar. Curioso mira 3 cartas al usar «A ver qué hay» y conserva su coste de descarte. Después devuelve las otras dos a la parte superior del mazo en su orden original."
     lore: "El Curioso mete el hocico. El Cotilla se entera de todo lo demás."
     gatos: ["Gato Cotilla", "Gato Curioso"]
     imagen: "socios_de_informacion.png"
@@ -43,7 +43,7 @@ cartas:
     gatos: ["Gato Diurno", "Gato Nocturno"]
     imagen: "pareja_yin-yang.png"
   - nombre: "¿Por qué yo?"
-    descripcion: "Si ambos empiezan tu turno en el Sofá y el Victimista baja al Salón ese turno, roba 1 carta. El Victimista no puede volver al Sofá ese turno."
+    descripcion: "Una vez por turno, si el Hiperactivo y el Victimista empezaron tu turno en tu Sofá y bajas al Victimista a tu Salón durante ese turno, roba 1 carta."
     lore: "El Hiperactivo revolvió todo el sofá. Adivina quién acabó en el suelo."
     gatos: ["Gato Victimista", "Gato Hiperactivo"]
     imagen: "porque_solo_a_mi.png"

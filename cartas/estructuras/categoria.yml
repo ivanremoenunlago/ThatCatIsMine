@@ -78,7 +78,7 @@ cartas:
     imagen: "imagenes/cama_de_peluche.png"
     tipo: "estructura"
     copias: 1
-    descripcion: "Pon la Cama en su sitio habitual; protege al gato del Sofá que quede más cerca. (Puedes reordenar los gatos del Sofá). Sabotaje Vecinal puede destruirla. Descarta la Cama al inicio de tu próximo turno."
+    descripcion: "Hasta el inicio de tu próximo turno, los gatos de tu Sofá no pueden ser atacados directamente. Sabotaje Vecinal puede destruir la Cama. Descártala al inicio de ese turno."
   - nombre: "Arenero"
     imagen: "imagenes/arenero.png"
     tipo: "estructura"
